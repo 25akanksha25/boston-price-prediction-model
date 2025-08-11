@@ -1,0 +1,109 @@
+<html>
+<head>
+    <title>Boston house price prediction</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        video.background-clip {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .form-container {
+            position: absolute;
+            z-index: 10;
+            background-color: rgba(255, 255, 255, 0.104);
+            /* width: 500px; */
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 50px;
+            left: 480;
+            text-align: center;
+        }
+
+       
+        .label {
+            font-size: 30px;
+            color: rgb(20, 18, 15);
+        }
+
+        .field {
+            font-size: 20px;
+            width: 50%;
+            margin-bottom: 10px;
+            padding: 5px;
+            background-color: rgba(245, 245, 220, 0.685);
+        }
+
+        .subfield {
+            font-size: 20px;
+            color: #241202;
+            font-weight: 600;
+        }
+
+        button {
+            background-color: #8a6520;
+            color: white;
+            padding: 10px 20px;
+            font-size: 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            /* opacity: 0.7; */
+            background-color: #8a6520a1 ;
+            color: black;
+            
+}
+        .heading-main
+        {
+            color: beige;
+            font-weight: 600;
+            font-size: 60px;
+            text-align: center;
+            position: relative;
+            top: 30;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <video autoplay loop muted playsinline class="background-clip">
+        <source src="https://videos.pexels.com/video-files/7578544/7578544-sd_640_360_30fps.mp4" type="video/mp4">
+    </video>
+    <h1 class="heading-main">Boston House Price Prediction Model</h1>
+    <div class="form-container">
+        <!-- <h1>Boston House Price Prediction Model</h1> -->
+
+        <form action="{{ url_for('get_value') }}" method="post">
+            <label for="rm" class="label"><b><I>RM Value :</I></b></label><br>
+            <input type="text" class="field" placeholder="eg. 3" name="rm" id="email" required><br>
+            <label class="subfield">RM value : Range 1 to 8</label><br><br>
+
+            <label for="pt" class="label"><b><I>PT Ratio :</I></b></label><br>
+            <input type="text" class="field" placeholder="eg. 11" name="pt" id="psw" required><br>
+            <label class="subfield">PT Ratio Value : Range 10 to 20</label><br><br>
+
+            <label for="lstat" class="label"><b><I>LSTAT Value :</I></b></label><br>
+            <input type="text" class="field" placeholder="eg. 11" name="lstat" id="psw-repeat" required><br>
+            <label class="subfield">LSTAT Value:<br> Lower state of the population % (Range : 10 to 30)</label><br><br>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
